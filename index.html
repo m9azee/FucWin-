@@ -198,7 +198,7 @@ const toStar=v=>v/CUR[S.cur][1];
 const fmt=n=>toCur(Math.abs(n)).toLocaleString('ru-RU',{maximumFractionDigits:CUR[S.cur][2]}).replace(/^/,n<0?'−':'')+' '+CUR[S.cur][3];
 
 /* ===== состояние ===== */
-const DEF=()=>({bal:1000,inv:[],log:[],cur:'rub',xp:0,rake:0,cash:0,lastDaily:0,lastBet:50,
+const DEF=()=>({bal:0,inv:[],log:[],cur:'rub',xp:0,rake:0,cash:0,lastDaily:0,lastBet:50,
 email:null,phone:'',bday:'',kyc:'',
 ref:{code:genRef(),used:'',n:0},
 fair:{server:genSeed(),client:genSeed(),nonce:0,shash:'',old:[]},

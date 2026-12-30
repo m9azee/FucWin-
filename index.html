@@ -149,6 +149,7 @@ window.onerror=function(m,s,l,c,e){
 <div class="toast" id="toast"></div>
 
 <script>
+var TG = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -203,6 +204,14 @@ ref:{code:genRef(),used:'',n:0},
 fair:{server:genSeed(),client:genSeed(),nonce:0,shash:'',old:[]},
 st:{games:0,wins:0,turn:0,pg:{}}});
 let S=DEF(),ME=null,busy=false,page_='cases',arg_;
+function loadCloud(){
+  if(!(TG&&TG.CloudStorage))return;
+  try{TG.CloudStorage.getItem('fucwin3',function(v){
+    if(!v)return;
+    try{const d=JSON.parse(v);
+      if(d&&Number.isFinite(d.bal)&&d.bal>S.bal){S=Object.assign(DEF(),d);migRef();save();go('cases')}
+    }catch(e){}})}catch(e){}
+}
 function migRef(){if(!S.ref||typeof S.ref.code!=='string'||!/^[A-Z0-9]{6}$/.test(S.ref.code)){if(!S.ref)S.ref={used:'',n:0};S.ref.code=genRef()}}
 function load(){
   try{const s=JSON.parse(localStorage.getItem('fucwin_sess'));if(s&&s.email){
@@ -211,7 +220,8 @@ function load(){
   try{const d=JSON.parse(localStorage.getItem('fucwin3'));if(d&&Number.isFinite(d.bal)){S=Object.assign(DEF(),d);migRef()}}catch(e){}
 }
 function save(){const j=JSON.stringify(S);
-  try{localStorage.setItem('fucwin3',j);if(ME)localStorage.setItem('fucwin_u_'+ME,j)}catch(e){}
+  try{localStorage.setItem('fucwin3',j);if(ME)localStorage.setItem('fucwin_u_'+ME,j)}catch(e){}if(TG&&TG.CloudStorage)try{TG.CloudStorage.setItem('fucwin3',j)}catch(e){}
+
   $('bal').textContent=fmt(S.bal);
   $('cur').innerHTML=Object.entries(CUR).map(([k,v])=>`<option value="${k}" ${k===S.cur?'selected':''}>${v[0]}</option>`).join('');
   const t=$('lvltag');if(t)t.textContent='Ур. '+lvl();}
@@ -893,6 +903,8 @@ function saveProgress(data) {
   }
   localStorage.setItem('fucwin_save', str);
 }
+  
+loadCloud();
 </script>
 
 </body>
